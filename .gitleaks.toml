@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "The pergola draft uses a public browser sessionStorage key."
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^dipistav-pergola-inquiry-v1$''']
+paths = ['''(?:^|[/\\])src[/\\]lib[/\\]order-system\.ts$''']

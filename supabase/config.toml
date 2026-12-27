@@ -1,0 +1,9 @@
+project_id = "vhroaqyystfajeeqpnlu"
+
+[auth]
+# Accounts are created by the owner in Supabase and require an explicit admin grant.
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[functions.order-api]
+verify_jwt = false

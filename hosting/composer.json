@@ -1,0 +1,14 @@
+{
+  "name": "dipistav/admin-mailbox",
+  "description": "IMAP client for the DIPISTAV administration",
+  "type": "project",
+  "require": {
+    "php": "^8.4",
+    "webklex/php-imap": "^6.2"
+  },
+  "config": {
+    "platform": { "php": "8.4.0" },
+    "allow-plugins": false,
+    "sort-packages": true
+  }
+}

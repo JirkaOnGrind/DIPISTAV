@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteRule ^admin-mail/(status|send|notify|newsletter|newsletter/campaign)/?$ admin-mail/index.php [END]
+RewriteRule ^newsletter-unsubscribe/?$ newsletter-unsubscribe.php [END]
+RewriteRule ^admin-mail/mailbox/(status|messages|message|attachment|history|reply|trash|read|unread)/?$ mailbox/index.php [END]
+RewriteRule ^vendor/ - [F,END]
+RewriteRule ^(contact-mail-lib|mail-lib|mailbox-lib|mailbox-imap|newsletter-lib)\.php$ - [F,END]

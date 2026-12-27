@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:dipistav.cz:sitemap",
+      "displayName": "DIPISTAV – mapa veřejných stránek",
+      "type": "application/xml",
+      "url": "https://dipistav.cz/sitemap.xml",
+      "description": "Veřejné stránky pily, sortiment stavebního řeziva a pergol, doprava a kontakt.",
+      "representativeQueries": [
+        "Kde najdu nabídku stavebního řeziva a pergol od DIPISTAV?",
+        "Kde najdu informace o dopravě a osobním odběru ve Všesulově?"
+      ]
+    }
+  ]
+}

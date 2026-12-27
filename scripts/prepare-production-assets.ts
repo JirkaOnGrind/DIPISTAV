@@ -1,0 +1,202 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import sharp from "sharp";
+import { PRODUCT_CATEGORIES, getEffectiveQuantityPolicy } from "../src/lib/product-catalog";
+import { resolveArtworkScene } from "../src/lib/product-artwork";
+import { getPalletSourceProfile } from "../src/lib/pallet-composition";
+import {
+  GALLERY_MOBILE_WIDTH,
+  GALLERY_THUMBNAIL_WIDTH,
+  PRODUCT_GALLERY,
+  galleryImageSource,
+} from "../src/lib/product-gallery";
+
+const projectRoot = path.resolve(import.meta.dirname, "..");
+const publicRoot = path.join(projectRoot, "public");
+const stagingRoot = path.join(projectRoot, ".production-public");
+const cacheRoot = path.join(projectRoot, ".asset-cache", "production-images-v1");
+const expectedPrefix = `${projectRoot}${path.sep}`;
+
+if (!stagingRoot.startsWith(expectedPrefix)) {
+  throw new Error(`Refusing to replace staging directory outside the project: ${stagingRoot}`);
+}
+
+const staticAssets = [
+  "/404.html",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/.well-known/ard.json",
+  "/favicon.png",
+  "/images/logo-dipi.webp",
+  "/images/logo-dipimobil.webp",
+  "/images/woodpatern.webp",
+  "/images/woodpatern-768.webp",
+  "/images/doprava.webp",
+  "/images/onas1.webp",
+  "/images/onas2.webp",
+  "/images/pergolas/freestanding-pent.webp",
+  "/images/pergolas/wall-pent.webp",
+  "/images/pergolas/gable-freestanding.webp",
+  "/images/illustrations/configurator-v11/beam-1-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-12-15-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-16plus-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-2-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-3-4-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-5-8-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-9-11-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-occlusion-v3-1-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-occlusion-v3-12-15-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-occlusion-v3-16plus-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-occlusion-v3-2-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-occlusion-v3-3-4-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-occlusion-v3-5-8-master-v11.webp",
+  "/images/illustrations/configurator-v11/beam-occlusion-v3-9-11-master-v11.webp",
+  "/images/onas-doprava.webp",
+  "/widgets/beam-configurator.js",
+];
+
+const assetSources = new Set(staticAssets);
+const gallerySources = new Set<string>();
+for (const photos of Object.values(PRODUCT_GALLERY)) {
+  for (const photo of photos) gallerySources.add(photo.src);
+}
+for (const source of gallerySources) assetSources.add(source);
+
+for (const category of PRODUCT_CATEGORIES) {
+  assetSources.add(category.imageSrc);
+  for (const variant of category.variants) {
+    const policy = getEffectiveQuantityPolicy(category, variant);
+    const sampleQuantities = new Set([policy.min, policy.max]);
+    for (let quantity = 1; quantity <= Math.ceil(policy.max); quantity += 1) {
+      sampleQuantities.add(quantity);
+    }
+
+    for (const quantity of sampleQuantities) {
+      const { scene } = resolveArtworkScene(category.id, variant, quantity);
+      if (scene.source) assetSources.add(scene.source);
+      for (const responsiveSource of scene.responsiveSources ?? []) {
+        assetSources.add(responsiveSource.source);
+      }
+      if (scene.renderMode === "modular-pallet" && scene.palletProfile) {
+        const profile = getPalletSourceProfile(scene.palletProfile);
+        assetSources.add(profile.source);
+        if (profile.maskSource) assetSources.add(profile.maskSource);
+      }
+    }
+  }
+}
+
+function cleanAssetPath(source: string) {
+  return source.split("?", 1)[0].replace(/^\/+/, "");
+}
+
+function maximumWidth(relativePath: string) {
+  if (relativePath.includes("logo-dipi")) return 384;
+  if (/configurator-v21\/.*-1536\.webp$/.test(relativePath)) return 1536;
+  if (/configurator-v21\/.*-768\.webp$/.test(relativePath)) return 768;
+  if (relativePath.includes("homepage-v41")) return 384;
+  if (/images\/illustrations\/(stipane-v2|pelety-v2|krajinky-v2)\.webp$/.test(relativePath)) {
+    return 384;
+  }
+  if (
+    relativePath.includes("illustrations/timber-dynamic-v35") ||
+    relativePath.includes("illustrations/timber-v40") ||
+    relativePath.includes("illustrations/plank-v39")
+  ) {
+    return 640;
+  }
+  if (relativePath.endsWith("woodpatern.webp")) return 1600;
+  if (/images\/(doprava|onas[12])\.webp$/.test(relativePath)) return 1280;
+  return 1280;
+}
+
+async function writeWebp(sourcePath: string, destinationPath: string, width: number) {
+  const source = await fs.readFile(sourcePath);
+  const cacheKey = createHash("sha256")
+    .update(source)
+    .update(`width=${width};quality=82;alpha=100;effort=5;smart=1`)
+    .digest("hex");
+  const cachedPath = path.join(cacheRoot, `${cacheKey}.webp`);
+  await fs.mkdir(path.dirname(destinationPath), { recursive: true });
+  if (!(await fs.stat(cachedPath).catch(() => null))) {
+    await fs.mkdir(cacheRoot, { recursive: true });
+    await sharp(source)
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 82, alphaQuality: 100, effort: 5, smartSubsample: true })
+      .toFile(cachedPath);
+  }
+  await fs.copyFile(cachedPath, destinationPath);
+}
+
+await fs.rm(stagingRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+await fs.mkdir(stagingRoot, { recursive: true });
+// Public PHP endpoints contain no credentials. The config remains outside DocumentRoot.
+await fs.cp(path.join(projectRoot, "hosting/public/api"), path.join(stagingRoot, "api"), {
+  recursive: true,
+});
+// Optional local Composer dependencies are packaged with the protected mailbox API.
+// The storefront can still build without them; mailbox status reports the missing library.
+const mailboxVendor = path.join(projectRoot, "hosting/vendor");
+if (await fs.stat(path.join(mailboxVendor, "autoload.php")).catch(() => null)) {
+  await fs.cp(mailboxVendor, path.join(stagingRoot, "api/vendor"), { recursive: true });
+} else {
+  console.warn(
+    "Mailbox dependencies are missing. Run composer install in hosting before deploying mailbox support.",
+  );
+}
+await fs.copyFile(
+  path.join(projectRoot, "hosting/public/.htaccess"),
+  path.join(stagingRoot, ".htaccess"),
+);
+
+const manifest: Array<{ source: string; bytes: number; outputBytes: number }> = [];
+for (const source of [...assetSources].sort()) {
+  const relativePath = cleanAssetPath(source);
+  const sourcePath = path.join(publicRoot, relativePath);
+  const destinationPath = path.join(stagingRoot, relativePath);
+  const sourceStat = await fs.stat(sourcePath).catch(() => null);
+  if (!sourceStat?.isFile()) throw new Error(`Referenced public asset does not exist: ${source}`);
+  await fs.mkdir(path.dirname(destinationPath), { recursive: true });
+
+  if (
+    path.extname(relativePath).toLowerCase() === ".webp" &&
+    relativePath !== "images/woodpatern-768.webp"
+  ) {
+    const width = maximumWidth(relativePath);
+    await writeWebp(sourcePath, destinationPath, width);
+  } else {
+    await fs.copyFile(sourcePath, destinationPath);
+  }
+
+  manifest.push({
+    source: `/${relativePath.replaceAll(path.sep, "/")}`,
+    bytes: sourceStat.size,
+    outputBytes: (await fs.stat(destinationPath)).size,
+  });
+
+  if (gallerySources.has(source)) {
+    for (const width of [GALLERY_THUMBNAIL_WIDTH, GALLERY_MOBILE_WIDTH]) {
+      const resizedSource = galleryImageSource(source, width);
+      const resizedPath = path.join(stagingRoot, cleanAssetPath(resizedSource));
+      await writeWebp(sourcePath, resizedPath, width);
+      manifest.push({
+        source: resizedSource,
+        bytes: sourceStat.size,
+        outputBytes: (await fs.stat(resizedPath)).size,
+      });
+    }
+  }
+}
+
+await fs.writeFile(
+  path.join(stagingRoot, "asset-manifest.json"),
+  `${JSON.stringify({ assets: manifest }, null, 2)}\n`,
+);
+
+const sourceBytes = manifest.reduce((sum, asset) => sum + asset.bytes, 0);
+const outputBytes = manifest.reduce((sum, asset) => sum + asset.outputBytes, 0);
+console.log(
+  `Prepared ${manifest.length} production assets: ${(sourceBytes / 1024 / 1024).toFixed(1)} MiB -> ${(outputBytes / 1024 / 1024).toFixed(1)} MiB (primary files).`,
+);

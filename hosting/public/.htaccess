@@ -1,0 +1,31 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+RewriteEngine On
+# PHP API keeps its own routing.
+RewriteRule ^api(?:/|$) - [L]
+
+RewriteCond %{HTTP_HOST} ^(?:www\.)?dipistav\.cz$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.dipistav\.cz$ [NC]
+RewriteRule ^ https://dipistav.cz%{REQUEST_URI} [R=301,L,NE]
+
+# Old fuel pages belong to the separate Paliva DIPI storefront.
+RewriteRule ^category/(stipane-drevo|krajinky|drivi-na-paletach|pelety)(?:/index\.html)?/?$ https://palivadipi.com/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html[?\s]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*\/)?index\.html$ /$1 [R=301,L,NE]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ - [R=404,L]
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(?:css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/assets/#"
+    </FilesMatch>
+    <FilesMatch "\.(?:webp|svg|png|jpe?g)$">
+        Header set Cache-Control "public, max-age=604800" "expr=%{REQUEST_URI} =~ m#^/images/#"
+    </FilesMatch>
+</IfModule>
