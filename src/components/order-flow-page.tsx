@@ -58,7 +58,8 @@ export function OrderFlowPage({ flow }: { flow: FlowType }) {
   const isInquiry = flow === "pergola_inquiry";
   const shippingPrice = customer.fulfillment === "pickup" ? 0 : (shipping?.price ?? 0);
   const grandTotal = cartValue + shippingPrice;
-  const blocked = isInquiry && customer.fulfillment === "delivery" && isMoravianPostcode(customer.postcode);
+  const blocked =
+    isInquiry && customer.fulfillment === "delivery" && isMoravianPostcode(customer.postcode);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -83,7 +84,11 @@ export function OrderFlowPage({ flow }: { flow: FlowType }) {
         }),
         pergola: isInquiry
           ? {
-              config: { ...pergola, delivery: customer.fulfillment === "delivery", postalCode: customer.fulfillment === "delivery" ? customer.postcode : "" },
+              config: {
+                ...pergola,
+                delivery: customer.fulfillment === "delivery",
+                postalCode: customer.fulfillment === "delivery" ? customer.postcode : "",
+              },
               title: PERGOLA_MODELS[pergola.model].cartTitle,
               estimatedTotal: pergolaQuote.total + shippingPrice,
               summaries: [
@@ -291,8 +296,8 @@ export function OrderFlowPage({ flow }: { flow: FlowType }) {
                     obchodními podmínkami
                     <span className="sr-only"> (otevře se na nové kartě)</span>
                   </Link>{" "}
-                  e-shopu https://palivadipi.com/index.html včetně poučení o právu odstoupit od
-                  smlouvy a vzorového formuláře pro odstoupení a že s nimi souhlasím.
+                  webu https://dipistav.cz včetně poučení o právu odstoupit od smlouvy a že s nimi
+                  souhlasím.
                 </p>
               ) : null}
               <Button

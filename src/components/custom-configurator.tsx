@@ -45,6 +45,12 @@ const SPECIES: Species[] = [
   },
 ];
 
+export const CUSTOM_TIMBER_DEFAULTS = {
+  width: 120,
+  height: 120,
+  length: 4000,
+} as const;
+
 const WIDTH_MIN = 30;
 const WIDTH_MAX = 400;
 const HEIGHT_MIN = 30;
@@ -330,7 +336,7 @@ function BeamPreview({
       className="rounded-[1.8rem] border border-[#1E3A2B]/12 bg-[linear-gradient(180deg,rgba(255,253,248,0.98),rgba(244,238,225,0.96))] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] sm:p-4 lg:flex lg:h-full lg:min-h-[35rem] lg:flex-col lg:p-4"
     >
       <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#1E3A2B]/55">
-        {"N\u00e1hled"}
+        Ukázka rozměru
       </div>
 
       <div className="relative mt-3 grid min-h-[220px] place-items-center overflow-hidden rounded-[1.65rem] border border-[#D9D1C1] bg-[radial-gradient(circle_at_top,#fffef9_0%,#f4ebdc_62%,#ecdfcc_100%)] sm:min-h-[260px] lg:min-h-0 lg:flex-1">
@@ -560,9 +566,9 @@ function NumericControl({
 
 export function CustomConfigurator() {
   const { addCustomItem } = useCartActions();
-  const [width, setWidth] = useState(100);
-  const [height, setHeight] = useState(100);
-  const [length, setLength] = useState(100);
+  const [width, setWidth] = useState(CUSTOM_TIMBER_DEFAULTS.width);
+  const [height, setHeight] = useState(CUSTOM_TIMBER_DEFAULTS.height);
+  const [length, setLength] = useState(CUSTOM_TIMBER_DEFAULTS.length);
   const [quantity, setQuantity] = useState(1);
   const [speciesId, setSpeciesId] = useState<string>(SPECIES[0].id);
 
@@ -572,7 +578,11 @@ export function CustomConfigurator() {
   );
 
   const { volumeM3, totalPrice } = calculateCustomTimberQuote(
-    species.label, width, height, length, quantity,
+    species.label,
+    width,
+    height,
+    length,
+    quantity,
   );
   const totalWeightKg = useMemo(
     () => Math.round(volumeM3 * species.densityKgPerM3),

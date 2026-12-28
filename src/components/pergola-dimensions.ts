@@ -28,7 +28,9 @@ export function dimensionAnchors(bounds: Box3, config: Dimensions, sideX = 1, si
   const heightX = (sideX > 0 ? bounds.min.x : bounds.max.x) - sideX * DIMENSION_OFFSET;
   // Keep each height on its physical front/rear side as the camera orbits.
   const frontZ = bounds.max.z + DIMENSION_OFFSET;
-  const rearZ = bounds.min.z - DIMENSION_OFFSET;
+  const isGable = config.model === "gable-freestanding";
+  const higherZ = isGable ? 0 : bounds.min.z - DIMENSION_OFFSET;
+  const higherY = isGable ? bounds.max.y : config.height + 0.2;
   const floor = bounds.min.y - DIMENSION_OFFSET;
   // The wall-mounted depth starts at the theoretical wall face. Height always
   // ends at the eave, even when the gable ridge extends above it.
@@ -38,8 +40,8 @@ export function dimensionAnchors(bounds: Box3, config: Dimensions, sideX = 1, si
     depth: [new Vector3(x, floor, backAttachmentZ), new Vector3(x, floor, config.depth / 2)],
     height: [new Vector3(heightX, 0, frontZ), new Vector3(heightX, config.height, frontZ)],
     higherHeight: [
-      new Vector3(heightX, 0, rearZ),
-      new Vector3(heightX, config.height + 0.2, rearZ),
+      new Vector3(heightX, 0, higherZ),
+      new Vector3(heightX, higherY, higherZ),
     ],
   };
 }

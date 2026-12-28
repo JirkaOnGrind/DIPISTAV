@@ -22,10 +22,10 @@ function ONasPage() {
         <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
           <div>
             <h1 className="text-[1.75rem] font-black tracking-tight text-[#1E293B] sm:text-[2.5rem]">
-              Poctivá česká pila a paliva
+              Poctivá česká pila ve Všesulově
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-7 text-[#1E293B]/75">
-              Dodáváme stavební řezivo a palivové dřevo, na které je spoleh od první poptávky až po
+              Dodáváme stavební řezivo a pergoly na míru, na které je spoleh od první poptávky až po
               vykládku na místě.
             </p>
           </div>

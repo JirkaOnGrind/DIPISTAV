@@ -8,7 +8,7 @@ export function canonicalUrl(path: string) {
 }
 
 export const noIndex = { name: "robots", content: "noindex" };
-export const noIndexNoFollow = { name: "robots", content: "noindex,nofollow" };
+export const noIndexFollow = { name: "robots", content: "noindex,nofollow" };
 
 export function pageSeo(
   path: string,

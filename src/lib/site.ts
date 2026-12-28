@@ -8,6 +8,7 @@ export type SiteNavigationItem = {
 export const COMPANY_NAME = "DIPISTAV";
 export const FUEL_STORE_URL = "https://palivadipi.com/";
 export const COMPANY_PHONE = "736 697 476";
+export const COMPANY_PHONE_DISPLAY = "+420 736 697 476";
 export const COMPANY_PHONE_HREF = "tel:+420736697476";
 export const COMPANY_EMAIL = "info@dipistav.cz";
 export const COMPANY_EMAIL_HREF = "mailto:info@dipistav.cz";

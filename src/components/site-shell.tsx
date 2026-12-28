@@ -8,7 +8,7 @@ import {
   COMPANY_EMAIL,
   COMPANY_EMAIL_HREF,
   COMPANY_NAME,
-  COMPANY_PHONE,
+  COMPANY_PHONE_DISPLAY,
   COMPANY_PHONE_HREF,
   OPENING_HOURS,
   SITE_NAVIGATION,
@@ -57,9 +57,6 @@ function SiteNavLink({
   );
 }
 
-const headerActionClass =
-  "inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#A86D38] text-white shadow-sm transition hover:bg-[#8a5528]";
-
 function CartButton() {
   const { itemCount, openCart } = useCart();
 
@@ -70,7 +67,7 @@ function CartButton() {
       onPointerEnter={preloadCartSheet}
       onPointerDown={preloadCartSheet}
       onFocus={preloadCartSheet}
-      className={`relative ${headerActionClass}`}
+      className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#A86D38] text-white shadow-sm transition hover:bg-[#8a5528]"
     >
       <ShoppingCart className="h-5 w-5" />
       {itemCount > 0 && (
@@ -198,8 +195,8 @@ export function SiteShell({
           <div className="flex items-center gap-2 xl:justify-self-end">
             <a
               href={COMPANY_PHONE_HREF}
-              aria-label={`Zavolat na ${COMPANY_PHONE}`}
-              className={`${headerActionClass} lg:hidden`}
+              aria-label={`Zavolat na ${COMPANY_PHONE_DISPLAY}`}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#A86D38] text-white shadow-sm transition hover:bg-[#8a5528] lg:hidden"
             >
               <Phone className="h-5 w-5" aria-hidden />
             </a>
@@ -207,7 +204,7 @@ export function SiteShell({
             <button
               aria-label="Otevřít menu"
               onClick={() => setMenuOpen(true)}
-              className={`${headerActionClass} xl:hidden`}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#A86D38] text-white shadow-sm transition hover:bg-[#8a5528] xl:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -258,7 +255,7 @@ export function SiteShell({
                 href={COMPANY_PHONE_HREF}
                 className="flex w-full items-center justify-center rounded-2xl bg-[#234A33] px-4 py-3 text-sm font-bold text-white"
               >
-                Volejte {COMPANY_PHONE}
+                Volejte {COMPANY_PHONE_DISPLAY}
               </a>
               <a
                 href={COMPANY_EMAIL_HREF}
@@ -286,8 +283,8 @@ export function SiteShell({
               className="h-12 w-auto object-contain"
             />
             <p className="mt-3 text-sm text-white/70">
-              Stavební řezivo, palivové dřevo a pelety přímo z české pily. Skladové profily i řezivo
-              na míru do 8 metrů.
+              Stavební řezivo a pergoly na míru přímo z české pily. Skladové profily i řezivo na
+              míru do 8 metrů.
             </p>
           </div>
 
@@ -298,7 +295,7 @@ export function SiteShell({
             <ul className="space-y-1.5 text-sm">
               <li>
                 <a href={COMPANY_PHONE_HREF} className="hover:text-white hover:underline">
-                  {COMPANY_PHONE}
+                  {COMPANY_PHONE_DISPLAY}
                 </a>
               </li>
               <li>
@@ -327,7 +324,8 @@ export function SiteShell({
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-xs">
             <p className="text-white/50">
-              © {new Date().getFullYear()} DIPISTAV - Pila a prodej dřeva. Všechna práva vyhrazena.
+              © {new Date().getFullYear()} DIPISTAV – stavební řezivo a pergoly. Všechna práva
+              vyhrazena.
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-white/80">
               <Link

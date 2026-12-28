@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock3, MapPin, Truck } from "lucide-react";
+import { Clock3, MapPin, Truck, Wallet } from "lucide-react";
 import "./doprava.css";
 import { ShippingCalculator } from "@/components/shipping-calculator";
 import { SiteShell } from "@/components/site-shell";
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/doprava")({
   head: () =>
     pageSeo(
       "/doprava",
-      "Doprava řeziva za 35 Kč/km a osobní odběr | DIPISTAV",
-      "Spočítejte si cenu dopravy stavebního řeziva s vykládkou hydraulickou rukou za 35 Kč/km podle trasy tam i zpět. Osobní odběr na pile ve Všesulově je zdarma.",
+      "Doprava řeziva 35 Kč/km a osobní odběr | DIPISTAV",
+      "Doprava stavebního řeziva autem s hydraulickou rukou za 35 Kč/km. Osobní odběr ve Všesulově zdarma včetně nakládky VZV. Dodání cca 15 dní, bez zálohy předem.",
       "/images/doprava.webp",
     ),
   component: DopravaPage,
@@ -34,10 +34,48 @@ function DopravaPage() {
                 Možnosti dopravy a osobního odběru
               </h1>
               <p className="mt-3 max-w-2xl text-base leading-7 text-[#1E293B]/75">
-                Řezivo vám přivezeme až na místo nebo připravíme k rychlému osobnímu odběru přímo na
-                pile.
+                Řezivo vám přivezeme až na místo autem s hydraulickou rukou, nebo si ho vyzvednete
+                na pile ve Všesulově. Zálohy předem nevybíráme.
               </p>
             </div>
+
+            <dl className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                {
+                  label: "Doprava",
+                  value: "35 Kč/km",
+                  detail: "Auto s hydraulickou rukou, cena podle trasy tam i zpět.",
+                },
+                {
+                  label: "Osobní odběr",
+                  value: "Zdarma",
+                  detail: "Všesulov, Po–Pá 7:00–16:00, nakládka VZV zdarma.",
+                },
+                {
+                  label: "Dodací lhůta",
+                  value: "Cca 15 dní",
+                  detail: "Přesný termín potvrdíme po přijetí objednávky.",
+                },
+                {
+                  label: "Platba",
+                  value: "Bez zálohy",
+                  detail: "Platíte při převzetí hotově, nebo převodem podle faktury.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-[#A86D38]/15 bg-[#FBF8F1] px-4 py-4"
+                >
+                  <dt className="text-xs font-bold uppercase tracking-[0.16em] text-[#A86D38]">
+                    {item.label}
+                  </dt>
+                  <dd className="mt-1 text-xl font-black tracking-tight text-[#1E293B]">
+                    {item.value}
+                  </dd>
+                  <dd className="mt-1 text-sm leading-6 text-[#1E293B]/70">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
@@ -49,9 +87,9 @@ function DopravaPage() {
             <div className="shipping-delivery-heading mb-5">
               <h2
                 id="delivery-heading"
-                className="whitespace-nowrap text-xl font-black tracking-tight text-[#1E293B] sm:text-2xl"
+                className="text-xl font-black tracking-tight text-[#1E293B] sm:text-2xl"
               >
-                Doprava s autojeřábem
+                Doprava s hydraulickou rukou
               </h2>
             </div>
 
@@ -59,15 +97,15 @@ function DopravaPage() {
               <div className="shipping-delivery-details space-y-4 lg:order-2">
                 <div className="shipping-delivery-benefits">
                   <p className="text-sm leading-6 text-[#1E293B]/78">
-                    Dovezeme stavební řezivo přímo na stavbu a díky autojeřábu zajistíme pohodlné
-                    složení i tam, kde je potřeba přesná manipulace.
+                    Dovezeme stavební řezivo přímo na stavbu a hydraulickou rukou ho složíme i tam,
+                    kde je potřeba přesná manipulace. Cena dopravy je 35 Kč/km.
                   </p>
 
                   <ul className="mt-3 grid list-disc gap-2 pl-5 marker:text-[#234A33]">
                     {[
                       "Složení materiálu hydraulickou rukou bez nutnosti zajišťovat další techniku.",
                       "Vhodné pro trámy, fošny, prkna i objemnější zakázky na míru.",
-                      "Termín rozvozu ladíme podle připravenosti stavby i vašeho harmonogramu.",
+                      "Orientační dodací lhůta je cca 15 dní. Termín potvrdíme po přijetí objednávky.",
                     ].map((item) => (
                       <li key={item} className="text-sm leading-6 text-[#1E293B]/85">
                         {item}
@@ -123,7 +161,11 @@ function DopravaPage() {
               </div>
               <div className="flex items-center gap-3 rounded-2xl bg-white/8 px-4 py-3 text-sm font-semibold">
                 <Truck className="h-4 w-4 shrink-0 text-[#D9B48A]" />
-                Nakládka vysokozdvižným vozíkem bez příplatku
+                Nakládka vysokozdvižným vozíkem zdarma
+              </div>
+              <div className="flex items-center gap-3 rounded-2xl bg-white/8 px-4 py-3 text-sm font-semibold">
+                <Wallet className="h-4 w-4 shrink-0 text-[#D9B48A]" />
+                Zálohy předem nevybíráme
               </div>
             </div>
           </div>
@@ -133,9 +175,13 @@ function DopravaPage() {
             <div className="mt-5 space-y-4 text-sm leading-7 text-[#1E293B]/78">
               <p>
                 Při dokončení objednávky v košíku zvolte osobní odběr na pile. Materiál vám
-                připravíme podle objednaných rozměrů a množství.
+                připravíme podle objednaných rozměrů a množství. Orientační lhůta přípravy je cca 15
+                dní.
               </p>
-              <p>Pokud máte k odběru dotaz, rádi vám poradíme.</p>
+              <p>
+                Platba probíhá při převzetí. Zálohy předem nevybíráme. Pokud máte k odběru dotaz,
+                rádi vám poradíme.
+              </p>
             </div>
 
             <div className="mt-6 flex flex-col gap-3">

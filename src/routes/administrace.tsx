@@ -5,7 +5,6 @@ import { AdminWorkspace } from "@/components/admin-workspace";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import "@/admin.css";
-import { noIndexNoFollow, privatePageSeo } from "@/lib/seo";
 import {
   MOCK_ADMIN_ENTRIES,
   type AdminEntry,
@@ -18,6 +17,7 @@ import {
   passwordRecoveryRequested,
   supabase,
 } from "@/lib/supabase";
+import { noIndexFollow, privatePageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/administrace")({
   head: () =>
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/administrace")({
       "/administrace",
       "Administrace | DIPISTAV",
       "Interní administrace objednávek a poptávek DIPISTAV.",
-      noIndexNoFollow,
+      noIndexFollow,
     ),
   component: AdministrationRoute,
 });
@@ -339,25 +339,46 @@ function AdministrationRoute() {
     setRecovery(requested);
     if (authLinkFailed)
       setLinkError("Odkaz je neplatný nebo vypršel. Vyžádejte si nový odkaz pro obnovu hesla.");
-    supabase.auth.getSession().then(({ data, error }) => {
+    const applySession = (session: { expires_at?: number } | null) => {
+      setAuthenticated(Boolean(session));
+      setSessionReady(true);
+    };
+    const client = supabase;
+    const restoreSession = async (initial = false) => {
+      const { data, error } = await client.auth.getSession();
       if (!active) return;
-      if (requested && (!data.session || error)) {
+      if (initial && requested && (!data.session || error)) {
         setRecovery(false);
         setLinkError("Odkaz je neplatný nebo vypršel. Vyžádejte si nový odkaz pro obnovu hesla.");
       }
-      setAuthenticated(Boolean(data.session));
-      setSessionReady(true);
-    });
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const expiresAtMs = (data.session?.expires_at ?? 0) * 1000;
+      if (data.session && expiresAtMs - Date.now() < 120_000) {
+        const refreshed = await client.auth.refreshSession();
+        if (!active) return;
+        applySession(refreshed.data.session);
+        return;
+      }
+      applySession(data.session);
+    };
+    void restoreSession(true);
+    const { data } = client.auth.onAuthStateChange((event, session) => {
       if (!active) return;
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
       if (event === "SIGNED_OUT") setRecovery(false);
-      setAuthenticated(Boolean(session));
-      setSessionReady(true);
+      applySession(session);
     });
+    const refreshIfVisible = () => {
+      if (document.visibilityState === "visible") void restoreSession();
+    };
+    const refreshTimer = window.setInterval(refreshIfVisible, 5 * 60_000);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    window.addEventListener("focus", refreshIfVisible);
     return () => {
       active = false;
       data.subscription.unsubscribe();
+      window.clearInterval(refreshTimer);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+      window.removeEventListener("focus", refreshIfVisible);
     };
   }, []);
 

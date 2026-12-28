@@ -14,14 +14,16 @@ const METHODS: Method[] = [
   {
     icon: ConstructionIcon,
     title: "Doprava s hydraulickou rukou",
-    description: "Trámy a těžké řezivo složíme přímo na pozemku nebo stavbě bez další techniky.",
-    badge: "Nejpopulárnější",
+    description:
+      "Trámy a těžké řezivo složíme přímo na pozemku nebo stavbě. Cena dopravy je 35 Kč/km.",
+    badge: "35 Kč/km",
     badgeTone: "brown",
   },
   {
     icon: Store,
     title: "Osobní odběr zdarma",
-    description: "Vyzvednutí přímo na naší pile ve Všesulově. Pomůžeme vám s naložením.",
+    description:
+      "Vyzvednutí ve Všesulově Po–Pá 7:00–16:00. Nakládka vysokozdvižným vozíkem je zdarma.",
     badge: "0 Kč",
     badgeTone: "green",
   },
@@ -81,6 +83,11 @@ export function ShippingWidget() {
         </div>
 
         {/* Single secondary CTA */}
+        <p className="mt-5 text-center text-sm leading-6 text-[#1E293B]/70">
+          Orientační dodací lhůta je cca 15 dní. Zálohy předem nevybíráme — platba probíhá při
+          převzetí.
+        </p>
+
         <div className="mt-6 flex justify-center sm:mt-8">
           <Link
             to="/doprava/"

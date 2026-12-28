@@ -34,21 +34,23 @@ describe("pergola dimensions", () => {
         });
       }
   it.each(["freestanding-pent", "wall-pent", "gable-freestanding"] as const)(
-    "%s keeps the rear height 20 cm higher in every quadrant",
+    "%s positions both height guides in every quadrant",
     (model) => {
       const bounds = new Box3(new Vector3(-2.2, 0, -1.7), new Vector3(2.2, 3.2, 1.7));
       for (const height of [2, 2.5, 3])
         for (const x of [-1, 1])
           for (const z of [-1, 1]) {
             const guides = dimensionAnchors(bounds, { model, width: 4, depth: 3, height }, x, z);
+            const gable = model === "gable-freestanding";
             expect(guides.height[1].y).toBe(height);
             expect(guides.higherHeight[0].y).toBe(0);
-            expect(guides.higherHeight[1].y).toBeCloseTo(height + 0.2);
-            expect(guides.higherHeight[0].x).toBe(guides.height[0].x);
+            expect(guides.higherHeight[1].y).toBeCloseTo(gable ? bounds.max.y : height + 0.2);
             for (const point of guides.height)
               expect(point.z).toBe(bounds.max.z + DIMENSION_OFFSET);
-            for (const point of guides.higherHeight)
-              expect(point.z).toBe(bounds.min.z - DIMENSION_OFFSET);
+            for (const point of guides.higherHeight) {
+              expect(point.x).toBe(guides.height[0].x);
+              expect(point.z).toBe(gable ? 0 : bounds.min.z - DIMENSION_OFFSET);
+            }
           }
     },
   );

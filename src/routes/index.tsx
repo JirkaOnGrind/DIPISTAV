@@ -14,8 +14,8 @@ export const Route = createFileRoute("/")({
   head: () => {
     const seo = pageSeo(
       "/",
-      "Pila Všesulov – stavební řezivo a pergoly | DIPISTAV",
-      "Pila DIPISTAV ve Všesulově nabízí stavební trámy, fošny, prkna, střešní latě a pergoly na míru. Spočítejte si cenu online a zvolte dopravu nebo osobní odběr.",
+      "Stavební řezivo a pergoly na míru | DIPISTAV",
+      "Pila DIPISTAV ve Všesulově: stavební trámy, fošny, prkna, latě a dřevěné pergoly na míru. Spočítejte si cenu online, doprava 35 Kč/km nebo osobní odběr zdarma.",
     );
     return {
       ...seo,
@@ -151,8 +151,8 @@ function Index() {
               Potřebujete poradit s výběrem nebo dopravou?
             </h2>
             <p className="mt-2 max-w-3xl text-pretty text-white/80">
-              Řekněte nám, co stavíte nebo čím topíte. Doporučíme vhodný materiál, ověříme
-              dostupnost a navrhneme dopravu.
+              Řekněte nám, co stavíte. Doporučíme vhodný materiál, ověříme dostupnost a navrhneme
+              dopravu.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">

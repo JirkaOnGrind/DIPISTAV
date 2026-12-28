@@ -24,6 +24,7 @@ if (!stagingRoot.startsWith(expectedPrefix)) {
 
 const staticAssets = [
   "/404.html",
+  "/google414cda2c2dfc794b.html",
   "/robots.txt",
   "/sitemap.xml",
   "/llms.txt",

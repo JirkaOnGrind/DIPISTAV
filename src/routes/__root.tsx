@@ -16,6 +16,17 @@ import "../styles.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  useEffect(() => {
+    document.title = "Stránka nebyla nalezena | DIPISTAV";
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute("content", "noindex");
+  }, []);
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -81,7 +92,13 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Stavební řezivo a pergoly na míru | DIPISTAV" },
+      {
+        name: "description",
+        content:
+          "Pila DIPISTAV ve Všesulově nabízí stavební řezivo, řezivo na míru a dřevěné pergoly. Spočítejte si cenu online a domluvte si dopravu nebo osobní odběr.",
+      },
       { name: "author", content: "DIPISTAV" },
+      { property: "og:image", content: "https://dipistav.cz/images/onas1.webp" },
     ],
     links: [
       { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "192x192" },

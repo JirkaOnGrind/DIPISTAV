@@ -7,7 +7,7 @@ export const Route = createFileRoute("/checkout")({
     privatePageSeo(
       "/checkout",
       "Dokončení objednávky | DIPISTAV",
-      "Dokončete objednávku stavebního řeziva DIPISTAV a zvolte dopravu nebo osobní odběr.",
+      "Dokončete objednávku stavebního řeziva DIPISTAV. Platba probíhá při převzetí, zálohy předem nevybíráme.",
     ),
   component: () => <OrderFlowPage flow="order" />,
 });
