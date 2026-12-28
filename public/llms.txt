@@ -6,10 +6,11 @@
 
 - [Stavební řezivo](https://dipistav.cz/#kategorie): Trámy, fošny, prkna a latě.
 - [Konfigurátor řeziva](https://dipistav.cz/#konfigurator): Rozměry, množství a orientační cena.
-- [Pergoly na míru](https://dipistav.cz/category/pergoly): Typy konstrukce a konfigurátor pergoly.
+- [Pergoly na míru](https://dipistav.cz/category/pergoly/): Typy konstrukce a konfigurátor pergoly.
 
 ## Informace pro zákazníky
 
-- [Doprava a osobní odběr](https://dipistav.cz/doprava)
-- [O pile](https://dipistav.cz/o-nas)
-- [Kontakt](https://dipistav.cz/kontakt)
+- [Doprava a osobní odběr](https://dipistav.cz/doprava/)
+- [O pile](https://dipistav.cz/o-nas/)
+- [Kontakt](https://dipistav.cz/kontakt/)
+- [Obchodní podmínky](https://dipistav.cz/obchodni-podminky/)

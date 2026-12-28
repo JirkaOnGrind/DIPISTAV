@@ -1,4 +1,4 @@
-import { noIndex } from "@/lib/seo";
+import { privatePageSeo } from "@/lib/seo";
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
@@ -23,17 +23,12 @@ const widgetConfig = JSON.stringify({
 }).replaceAll("<", "\\u003c");
 
 export const Route = createFileRoute("/widget-tramy")({
-  head: () => ({
-    meta: [
-      { title: "Konfigurátor trámů | DIPISTAV" },
-      noIndex,
-      {
-        name: "description",
-        content:
-          "Interaktivní konfigurátor trámů DIPISTAV s okamžitým přepočtem množství a orientační ceny.",
-      },
-    ],
-  }),
+  head: () =>
+    privatePageSeo(
+      "/widget-tramy",
+      "Konfigurátor trámů | DIPISTAV",
+      "Interaktivní konfigurátor trámů DIPISTAV s okamžitým přepočtem množství a orientační ceny.",
+    ),
   component: WidgetTramyPage,
 });
 

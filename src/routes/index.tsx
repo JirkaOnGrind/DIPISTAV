@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
     const seo = pageSeo(
       "/",
       "Pila Všesulov – stavební řezivo a pergoly | DIPISTAV",
-      "Stavební trámy, fošny, prkna, střešní latě a dřevěné pergoly na míru. Spočítejte si cenu online a domluvte si dopravu nebo odběr na pile ve Všesulově.",
+      "Pila DIPISTAV ve Všesulově nabízí stavební trámy, fošny, prkna, střešní latě a pergoly na míru. Spočítejte si cenu online a zvolte dopravu nebo osobní odběr.",
     );
     return {
       ...seo,

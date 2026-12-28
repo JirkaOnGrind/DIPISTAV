@@ -8,6 +8,7 @@ export function canonicalUrl(path: string) {
 }
 
 export const noIndex = { name: "robots", content: "noindex" };
+export const noIndexNoFollow = { name: "robots", content: "noindex,nofollow" };
 
 export function pageSeo(
   path: string,
@@ -30,6 +31,20 @@ export function pageSeo(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: url }],
+  };
+}
+
+export function privatePageSeo(
+  path: string,
+  title: string,
+  description: string,
+  robots: { name: string; content: string } = noIndex,
+  image = "/images/onas1.webp",
+) {
+  const seo = pageSeo(path, title, description, image);
+  return {
+    ...seo,
+    meta: [...seo.meta, robots],
   };
 }
 

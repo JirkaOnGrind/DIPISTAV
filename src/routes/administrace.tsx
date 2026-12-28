@@ -5,6 +5,7 @@ import { AdminWorkspace } from "@/components/admin-workspace";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import "@/admin.css";
+import { noIndexNoFollow, privatePageSeo } from "@/lib/seo";
 import {
   MOCK_ADMIN_ENTRIES,
   type AdminEntry,
@@ -19,9 +20,13 @@ import {
 } from "@/lib/supabase";
 
 export const Route = createFileRoute("/administrace")({
-  head: () => ({
-    meta: [{ title: "Administrace | DIPISTAV" }, { name: "robots", content: "noindex,nofollow" }],
-  }),
+  head: () =>
+    privatePageSeo(
+      "/administrace",
+      "Administrace | DIPISTAV",
+      "Interní administrace objednávek a poptávek DIPISTAV.",
+      noIndexNoFollow,
+    ),
   component: AdministrationRoute,
 });
 

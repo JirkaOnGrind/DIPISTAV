@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Menu, ShoppingCart, X } from "lucide-react";
+import { Menu, Phone, ShoppingCart, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart";
 import { preloadCartSheet } from "@/components/cart-sheet-loader";
@@ -57,6 +57,9 @@ function SiteNavLink({
   );
 }
 
+const headerActionClass =
+  "inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#A86D38] text-white shadow-sm transition hover:bg-[#8a5528]";
+
 function CartButton() {
   const { itemCount, openCart } = useCart();
 
@@ -67,7 +70,7 @@ function CartButton() {
       onPointerEnter={preloadCartSheet}
       onPointerDown={preloadCartSheet}
       onFocus={preloadCartSheet}
-      className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#A86D38] text-white shadow-sm transition hover:bg-[#8a5528]"
+      className={`relative ${headerActionClass}`}
     >
       <ShoppingCart className="h-5 w-5" />
       {itemCount > 0 && (
@@ -193,11 +196,18 @@ export function SiteShell({
           </nav>
 
           <div className="flex items-center gap-2 xl:justify-self-end">
+            <a
+              href={COMPANY_PHONE_HREF}
+              aria-label={`Zavolat na ${COMPANY_PHONE}`}
+              className={`${headerActionClass} lg:hidden`}
+            >
+              <Phone className="h-5 w-5" aria-hidden />
+            </a>
             <CartButton />
             <button
               aria-label="Otevřít menu"
               onClick={() => setMenuOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white text-foreground xl:hidden"
+              className={`${headerActionClass} xl:hidden`}
             >
               <Menu className="h-5 w-5" />
             </button>

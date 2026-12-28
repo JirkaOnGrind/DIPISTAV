@@ -16,8 +16,8 @@ export const Route = createFileRoute("/doprava")({
   head: () =>
     pageSeo(
       "/doprava",
-      "Doprava řeziva a osobní odběr | DIPISTAV",
-      "Zjistěte cenu dopravy řeziva s vykládkou autojeřábem nebo si domluvte bezplatný osobní odběr na pile DIPISTAV ve Všesulově.",
+      "Doprava řeziva za 35 Kč/km a osobní odběr | DIPISTAV",
+      "Spočítejte si cenu dopravy stavebního řeziva s vykládkou hydraulickou rukou za 35 Kč/km podle trasy tam i zpět. Osobní odběr na pile ve Všesulově je zdarma.",
       "/images/doprava.webp",
     ),
   component: DopravaPage,
